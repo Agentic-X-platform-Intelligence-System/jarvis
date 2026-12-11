@@ -1,15 +1,31 @@
 {
+  "schemaVersion": 3,
   "org": "Agentic-X-platform-Intelligence-System",
   "repo": "Agentic-X-platform-Intelligence-System/jarvis",
   "projectTitle": "AXIS/Jarvis Agile Board",
   "projectNumber": 2,
   "projectUrl": "https://github.com/orgs/Agentic-X-platform-Intelligence-System/projects/2",
-  "views": [
+  "setupStatus": "pending_manual_configuration",
+  "fieldsCreated": [],
+  "manualConfigurationAcknowledgedAt": null,
+  "requiredViews": [
     "Backlog",
     "Sprint Board",
     "Roadmap",
     "Learning Tracker"
   ],
-  "configuredAt": "2026-06-28",
-  "manualSteps": "See docs/GITHUB-PROJECTS.md for view and field configuration"
+  "lastAutomatedCheckAt": null,
+  "openQuestions": [
+    "Confirm with the owner whether Context Platform M0 work belongs on this Jarvis board before adding it."
+  ],
+  "followUpNotes": [
+    "Re-scope and re-date the historical Sprint 1 plan with the owner before using it as a current commitment.",
+    "Review the 14 existing items, all currently Todo, without treating them as current sprint assignments."
+  ],
+  "manualSteps": [
+    "Run setup-github-project.ps1 to create the missing Epic field.",
+    "Add Review to the existing Status options without removing or changing current options.",
+    "Create and verify the Backlog, Sprint Board, Roadmap, and Learning Tracker views using docs/GITHUB-PROJECTS.md.",
+    "Review and enable the documented project workflow automations using docs/GITHUB-PROJECTS.md."
+  ]
 }

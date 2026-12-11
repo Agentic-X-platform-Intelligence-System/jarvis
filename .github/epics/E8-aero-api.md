@@ -1,16 +1,23 @@
-## Epic Summary
+## Epic Outcome
 
-FastAPI gateway with pgvector, Redis, and Docker deployment.
+Expose the shared agent through a deployable API with documented operational behavior.
 
-## Success Criteria
+## In Scope
 
-- [ ] `POST /v1/agent` accepts prompt and returns streamed response
-- [ ] Docker Compose brings up full stack
-- [ ] Load test shows < 500ms p95 latency
+- FastAPI request and streaming response contract
+- Containerized local stack and configuration
+- Persistence/vector and cache integrations where required by the agreed MVP
 
-## Estimated Timeline
+## Acceptance Criteria
 
-1 week (Sprint 11)
+- [ ] `POST /v1/agent` validates a prompt and returns the documented response stream.
+- [ ] Invalid input and provider/service failures return documented errors.
+- [ ] Docker Compose starts the services required by the MVP.
+- [ ] A repeatable load-test report records environment and p95 latency; the target is agreed before the sprint that delivers it.
+
+## Dependencies
+
+- Depends on the shared stem foundation in Epic 1.
 
 ## Portfolio Mapping
 

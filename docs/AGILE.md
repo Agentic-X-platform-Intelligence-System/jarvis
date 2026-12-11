@@ -93,7 +93,7 @@ Stories are **Done** when:
 ### Views
 
 1. **Backlog** (Table) — all epics and stories; group by Epic; sort by priority
-2. **Sprint Board** (Board) — columns: **To Do → In Progress → Review → Done**
+2. **Sprint Board** (Board) — columns: **Todo → In Progress → Review → Done**
 3. **Roadmap** (Roadmap) — epics on timeline (12-week plan)
 4. **Learning Tracker** (Table) — filter label `learning`
 
@@ -101,8 +101,8 @@ Stories are **Done** when:
 
 | Field | Type | Values |
 |-------|------|--------|
-| Status | Single select | To Do, In Progress, Review, Done |
-| Sprint | Text | Sprint 0, Sprint 1, … |
+| Status | Single select | Todo, In Progress, Review, Done |
+| Sprint | Text or Iteration | Sprint 0, Sprint 1, … |
 | Story Points | Number | 1–13 |
 | Epic | Text | E1–E9 |
 | Priority | Single select | P0, P1, P2, P3 |

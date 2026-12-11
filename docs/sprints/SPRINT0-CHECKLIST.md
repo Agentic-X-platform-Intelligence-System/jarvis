@@ -1,6 +1,6 @@
 # Sprint 0 Completion Checklist
 
-Use before Sprint 1 kickoff (2026-07-03).
+Use before Sprint 1 kickoff (2026-12-14).
 
 > **Local repo:** templates, docs, labels manifest, epic/story bodies, and scripts are in place.  
 > **GitHub remote:** run `scripts/agile/setup-all.ps1` after `gh api` shows `"push": true` on the jarvis repo.
@@ -9,11 +9,13 @@ Use before Sprint 1 kickoff (2026-07-03).
 
 - [ ] Project created: [AXIS/Jarvis Agile Board](https://github.com/orgs/Agentic-X-platform-Intelligence-System/projects)
 - [ ] Backlog table view configured
-- [ ] Sprint board view configured (To Do → In Progress → Review → Done)
+- [ ] Sprint board view configured (Todo → In Progress → Review → Done)
 - [ ] Roadmap view configured
 - [ ] Learning Tracker view configured
 - [ ] Custom fields added (Status, Sprint, Story Points, Epic, Priority)
 - [ ] Workflow automations enabled (see [`GITHUB-PROJECTS.md`](../GITHUB-PROJECTS.md))
+
+Running `setup-github-project.ps1` only creates/checks the project base and missing fields. It does not complete these view or workflow checklist items; verify the live project before checking them off.
 
 ## Labels and templates
 
@@ -53,9 +55,9 @@ Use before Sprint 1 kickoff (2026-07-03).
 ## Sprint 1 prep
 
 - [x] Sprint 1 stories S1.1–S1.5 documented (`.github/stories/` + `sprint-1.md`)
-- [ ] Stories created on GitHub and on Sprint board **To Do**
+- [ ] Assigned Sprint 1 stories (S1.1, S1.3, S1.4) created on GitHub and on Sprint board **Todo**; S1.2 and S1.5 remain backlog
 - [x] Sprint 1 goal documented in `docs/sprints/sprint-1.md`
-- [x] Total committed points documented (23 pts — split if velocity lower)
+- [x] Total committed points documented (13 pts; below the 15-20 point guide target, so confirm scope with the owner)
 
 ## Sign-off
 
