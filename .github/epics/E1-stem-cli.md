@@ -1,43 +1,31 @@
-## Epic Summary
+## Epic Outcome
 
-Foundation agentic loop with hybrid LLM, Pydantic tool registry, agent loop kernel, Jarvis CLI, and P1 tools.
+Deliver a reliable shared agent foundation and Jarvis CLI that can call multiple LLM providers and safely use registered tools.
 
-## Goals
+## In Scope
 
-- [ ] Multi-provider LLM layer (Anthropic, OpenAI, Ollama)
-- [ ] Hybrid router (local-first with cloud escalation)
-- [ ] Pydantic tool framework and P1 tools
-- [ ] Jarvis CLI with smoke evals
+- Provider-neutral LLM contract and provider adapters
+- Configurable local-first routing
+- Typed tool registration and provider-compatible schemas
+- Agent loop and CLI integration
+- Safe P1 tools and repeatable smoke tests
 
-## Sub-Epics
+## Acceptance Criteria
 
-- E1.1: Multi-provider LLM layer
-- E1.2: Hybrid router
-- E1.3: Pydantic tool framework
-- E1.4: Agent loop kernel
-- E1.5: Jarvis CLI (Typer + Rich)
-- E1.6: P1 tools (filesystem, shell, Wikipedia, weather)
-- E1.7: Smoke tests and evals
-
-## Success Criteria
-
-- [ ] `jarvis "What's the weather in Mumbai?"` uses tool and returns answer
-- [ ] `jarvis "Read my README.md"` uses filesystem tool
-- [ ] Hybrid router switches to Ollama for simple tasks, Claude for complex
-- [ ] Smoke eval suite passes (5 test cases)
+- [ ] Jarvis can answer a weather request through a registered tool.
+- [ ] Jarvis can read an allowed project file through a registered tool.
+- [ ] Provider selection follows documented configuration and routing rules.
+- [ ] Five deterministic smoke cases pass without requiring live provider credentials.
+- [ ] Tool failures and provider errors are reported explicitly.
 
 ## Out of Scope
 
-- LangChain / LangGraph integration
-- Sub-project routing (Friday, Edith, etc.)
+- LangChain/LangGraph integration
+- Routing to separate AXIS sub-projects
 
 ## Dependencies
 
-- Blocks: E2 (Aura on shared stem)
-
-## Estimated Timeline
-
-2 weeks (Sprints 1–2)
+- Blocks Epic 2 (Aura on shared stem).
 
 ## Portfolio Mapping
 
