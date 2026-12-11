@@ -29,17 +29,20 @@ gh auth status   # confirm push/admin on jarvis
 
 ---
 
-## Sprint 1 stories (Epic E1)
+## Sprint 1 and backlog stories (Epic E1)
 
 | ID | Title | Points | Labels | Body file |
 |----|-------|--------|--------|-----------|
 | S1.1 | [Story] Multi-provider LLM interface | 5 | story, p1-high, stem, sprint-1 | `.github/stories/S1.1-llm-providers.md` |
-| S1.2 | [Story] Hybrid LLM router | 5 | story, p1-high, stem, sprint-1 | `.github/stories/S1.2-hybrid-router.md` |
+| S1.2 | [Story] Hybrid LLM router | 5 | story, p1-high, stem, backlog | `.github/stories/S1.2-hybrid-router.md` |
 | S1.3 | [Story] Pydantic tool framework | 5 | story, p1-high, stem, sprint-1 | `.github/stories/S1.3-tool-framework.md` |
-| S1.4 | [Story] P1 tools — filesystem | 3 | story, p1-high, stem, sprint-1 | `.github/stories/S1.4-filesystem-tools.md` |
-| S1.5 | [Story] P1 tools — shell and web | 5 | story, p1-high, stem, sprint-1 | `.github/stories/S1.5-shell-web-tools.md` |
+| S1.4 | [Story] P1 tools - filesystem | 3 | story, p1-high, stem, sprint-1 | `.github/stories/S1.4-filesystem-tools.md` |
+| S1.5 | [Story] P1 tools - shell and web | 5 | story, p1-high, stem, backlog | `.github/stories/S1.5-shell-web-tools.md` |
 
-**Sprint 1 total:** 23 points
+**Sprint 1 total:** 13 points (S1.1, S1.3, S1.4)<br>
+**Backlog total:** 10 points (S1.2, S1.5)
+
+> Sprint 1 is scheduled for 2026-12-14 to 2026-12-20. Its 13 points are below the Agile guide's 15-20-point target; confirm capacity with the owner before adding or reassigning work. The July 3 plan is historical. Setup scripts do not change existing issue status or sprint assignments.
 
 ---
 
@@ -47,7 +50,7 @@ gh auth status   # confirm push/admin on jarvis
 
 ```powershell
 $Repo = "Agentic-X-platform-Intelligence-System/jarvis"
-gh issue create --repo $Repo --title "Epic 1: P1 - stem Kernel & Jarvis CLI" --label "epic,p1-high,stem,jarvis" --body-file .github/epics/E1-stem-cli.md --milestone "M1 — stem + CLI"
+gh issue create --repo $Repo --title "Epic 1: P1 - stem Kernel & Jarvis CLI" --label "epic,p1-high,stem,jarvis" --body-file .github/epics/E1-stem-cli.md --milestone "M1 - stem + CLI"
 ```
 
 Repeat for each row above.

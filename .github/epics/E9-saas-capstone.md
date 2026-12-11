@@ -1,16 +1,23 @@
-## Epic Summary
+## Epic Outcome
 
-Next.js frontend + auth (+ optional Stripe) for capstone demo.
+Deliver a shareable web demo where an authenticated user can interact with the AXIS agent.
 
-## Success Criteria
+## In Scope
 
-- [ ] Live URL with working chat
-- [ ] User can sign up, ask question, get answer
-- [ ] Portfolio README has demo GIF and architecture diagram
+- Next.js chat interface integrated with the agent API
+- User authentication and documented deployment
+- Optional billing only if separately prioritized
 
-## Estimated Timeline
+## Acceptance Criteria
 
-1 week (Sprint 12)
+- [ ] A deployed demo lets a user sign in and complete a chat request.
+- [ ] Loading, empty, and recoverable error states are usable and clearly labeled.
+- [ ] The portfolio README links to the demo and includes an architecture overview.
+- [ ] Billing is excluded from the delivery unless a separate story is accepted.
+
+## Dependencies
+
+- Depends on the agent API and the shared stem foundation.
 
 ## Portfolio Mapping
 

@@ -1,17 +1,23 @@
-## Epic Summary
+## Epic Outcome
 
-Q&A over personal documents with citations and "I don't know" guard.
+Answer questions over an explicitly selected personal-document corpus with source citations and a clear abstention when evidence is insufficient.
 
-## Success Criteria
+## In Scope
 
-- [ ] Ingest 10 markdown files from `docs/`
-- [ ] "What is stem?" returns answer citing `scope.md`
-- [ ] "What is the capital of Mars?" returns "I don't know"
-- [ ] 4/5 eval cases pass
+- Ingest and retrieve supported Markdown documents
+- Cite the source documents used to answer
+- Evaluate grounded answers and abstentions
 
-## Estimated Timeline
+## Acceptance Criteria
 
-2 weeks (Sprints 3–4)
+- [ ] A documented fixture corpus of at least 10 Markdown files can be indexed.
+- [ ] A question about stem returns an answer with a citation to its source document.
+- [ ] An unanswerable question is answered with an explicit "I don't know" rather than an invented fact.
+- [ ] At least four of five documented evaluation cases meet their expected answer/citation/abstention result.
+
+## Dependencies
+
+- Depends on the shared stem foundation in Epic 1.
 
 ## Portfolio Mapping
 

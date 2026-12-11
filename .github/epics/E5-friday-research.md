@@ -1,16 +1,23 @@
-## Epic Summary
+## Epic Outcome
 
-Autonomous web research with LangGraph and structured reports.
+Generate structured web-research reports whose factual claims can be checked against cited sources.
 
-## Success Criteria
+## In Scope
 
-- [ ] "Research agentic AI frameworks 2026" produces 3-section report
-- [ ] All claims have URL citations
-- [ ] LangSmith shows planner → researcher → writer nodes
+- Plan and execute bounded research steps
+- Synthesize findings into a consistent report
+- Preserve source URLs and distinguish evidence from uncertainty
 
-## Estimated Timeline
+## Acceptance Criteria
 
-2 weeks (Sprints 7–8)
+- [ ] A documented research prompt produces a report with the agreed sections.
+- [ ] Factual claims include source URLs that support the claim.
+- [ ] The report separates findings, uncertainty, and open questions.
+- [ ] A repeatable evaluation verifies structure and citation presence.
+
+## Dependencies
+
+- Depends on the shared stem foundation in Epic 1.
 
 ## Portfolio Mapping
 
