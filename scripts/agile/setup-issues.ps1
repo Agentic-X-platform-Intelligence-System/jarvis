@@ -9,10 +9,6 @@ $Repo = "Agentic-X-platform-Intelligence-System/jarvis"
 $Org = "Agentic-X-platform-Intelligence-System"
 $Root = Split-Path (Split-Path $PSScriptRoot -Parent) -Parent
 
-function Get-MilestoneNumber($title) {
-    return 1 # Fallback to avoid JSON parsing issues for M1, or ignore milestones for now if this breaks
-}
-
 function New-IssueIfMissing {
     param(
         [string]$Title,
@@ -21,7 +17,11 @@ function New-IssueIfMissing {
         [string]$MilestoneTitle = ""
     )
     $searchArg = 'in:title "' + $Title + '"'
-    $existing = gh issue list --repo $Repo --search $searchArg --json number,title | ConvertFrom-Json | Where-Object { $_.title -eq $Title } | Select-Object -ExpandProperty number
+    $existingJson = gh issue list --repo $Repo --search $searchArg --json number,title
+    if ($LASTEXITCODE -ne 0) {
+        throw "Failed to search for issue '$Title'."
+    }
+    $existing = $existingJson | ConvertFrom-Json | Where-Object { $_.title -eq $Title } | Select-Object -ExpandProperty number
     if ($existing) {
         Write-Host "Exists #$existing : $Title"
         return [int]$existing
@@ -35,11 +35,16 @@ function New-IssueIfMissing {
         "--body-file", $BodyFile
     )
     if ($MilestoneTitle) {
-        $mn = Get-MilestoneNumber $MilestoneTitle
-        if ($mn) { $args += @("--milestone", $MilestoneTitle) }
+        $args += @("--milestone", $MilestoneTitle)
     }
     $url = & gh @args
+    if ($LASTEXITCODE -ne 0) {
+        throw "Failed to create issue '$Title'."
+    }
     $num = ($url -replace ".*issues/", "").Trim()
+    if ($num -notmatch "^\d+$") {
+        throw "GitHub returned an unexpected issue URL for '$Title': $url"
+    }
     Write-Host "Created #$num : $Title"
     return [int]$num
 }
@@ -47,7 +52,15 @@ function New-IssueIfMissing {
 function Add-ToProject {
     param([int]$IssueNumber)
     if ($ProjectNumber -le 0) { return }
-    gh project item-add $ProjectNumber --owner $Org --url "https://github.com/$Repo/issues/$IssueNumber" 2>$null
+    $output = & gh project item-add $ProjectNumber --owner $Org --url "https://github.com/$Repo/issues/$IssueNumber" 2>&1
+    if ($LASTEXITCODE -ne 0) {
+        $message = ($output | Out-String).Trim()
+        if ($message -match "(?i)already (added|exists|in (the )?project)") {
+            Write-Host "Issue #$IssueNumber is already on project #$ProjectNumber."
+        } else {
+            throw "Failed to add issue #$IssueNumber to project #$ProjectNumber. $message"
+        }
+    }
 }
 
 Write-Host "Creating epics..."

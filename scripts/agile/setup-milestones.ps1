@@ -1,6 +1,6 @@
-# Create GitHub milestones M1-M9
+# Ensure GitHub milestones M1-M9 exist.
 
-$ErrorActionPreference = "Continue"
+$ErrorActionPreference = "Stop"
 $Repo = "Agentic-X-platform-Intelligence-System/jarvis"
 
 $milestones = @(
@@ -15,12 +15,24 @@ $milestones = @(
     @{ Title = "M9 - P8 SaaS"; Due = "2026-10-09"; Desc = "Epic E9: SaaS capstone" }
 )
 
+$existingJson = gh api "repos/$Repo/milestones?state=all&per_page=100"
+if ($LASTEXITCODE -ne 0) {
+    throw "Failed to list milestones for $Repo."
+}
+$existingMilestones = @($existingJson | ConvertFrom-Json)
+
 foreach ($m in $milestones) {
+    $existing = $existingMilestones | Where-Object { $_.title -eq $m.Title } | Select-Object -First 1
+    if ($existing) {
+        Write-Host "Exists milestone: $($m.Title)"
+        continue
+    }
+
     Write-Host "Creating milestone: $($m.Title)"
-    gh api repos/$Repo/milestones -f title="$($m.Title)" -f due_on="$($m.Due)T23:59:59Z" -f description="$($m.Desc)" 2>$null
+    gh api "repos/$Repo/milestones" -f title="$($m.Title)" -f due_on="$($m.Due)T23:59:59Z" -f description="$($m.Desc)" | Out-Null
     if ($LASTEXITCODE -ne 0) {
-        Write-Host "  (may already exist)"
+        throw "Failed to create milestone '$($m.Title)'."
     }
 }
 
-Write-Host "Milestones configured."
+Write-Host "All milestones exist."
