@@ -1,16 +1,23 @@
-## Epic Summary
+## Epic Outcome
 
-PR analysis and review comments via GitHub API.
+Produce a useful, evidence-linked review of a GitHub pull request while keeping a human in control of any posted review.
 
-## Success Criteria
+## In Scope
 
-- [ ] `karen review <PR-URL>` outputs review summary
-- [ ] Agent flags obvious bugs (null checks, error handling)
-- [ ] Posted comment includes line numbers and suggestions
+- Read pull request metadata and changed lines through authorized GitHub APIs
+- Summarize findings with precise file and line references
+- Report uncertainty and avoid unsupported findings
 
-## Estimated Timeline
+## Acceptance Criteria
 
-2 weeks (Sprints 5–6)
+- [ ] `karen review <PR-URL>` produces a review summary for an accessible pull request.
+- [ ] Findings include actionable explanations and valid file/line references.
+- [ ] A fixture-based evaluation covers common correctness and error-handling cases.
+- [ ] No review comment is posted without explicit human approval.
+
+## Dependencies
+
+- Depends on the shared stem foundation in Epic 1.
 
 ## Portfolio Mapping
 

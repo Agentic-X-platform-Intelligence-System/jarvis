@@ -1,32 +1,23 @@
-## Epic Summary
+## Epic Outcome
 
-Extract existing voice stack into Aura module on shared stem kernel.
+Move the existing voice experience into the Aura package and run it through the shared stem agent.
 
-## Goals
+## In Scope
 
-- [ ] STT/TTS/wake-word live in `aura/`
-- [ ] Voice loop uses stem agent instead of legacy brain
-- [ ] Canonical entry at `apps/voice/main.py`
+- Speech recognition, speech synthesis, and wake-word components in `aura/`
+- Voice loop integration with the stem agent
+- Canonical `apps/voice/main.py` entry point
 
-## Sub-Epics
+## Acceptance Criteria
 
-- E2.1: Migrate STT/TTS/wake-word to `aura/`
-- E2.2: Voice loop uses stem agent
-- E2.3: Canonical entry at `apps/voice/main.py`
-
-## Success Criteria
-
-- [ ] `python -m apps.voice.main` launches voice assistant
-- [ ] Voice commands route through stem agent loop
-- [ ] Legacy `main.py` shim still works
+- [ ] `python -m apps.voice.main` starts the supported voice flow.
+- [ ] Voice requests are handled by the stem agent rather than a duplicate legacy brain.
+- [ ] Existing supported command-line entry points remain compatible during migration.
+- [ ] Voice components and the entry point have automated smoke coverage.
 
 ## Dependencies
 
-- Depends on: E1 (stem kernel)
-
-## Estimated Timeline
-
-1 week (Sprint 2 overlap or dedicated week)
+- Depends on Epic 1 (shared stem agent foundation).
 
 ## Portfolio Mapping
 

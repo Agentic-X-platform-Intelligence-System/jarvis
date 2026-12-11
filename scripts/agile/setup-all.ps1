@@ -18,10 +18,11 @@ if (-not $SkipProject) {
     Write-Host "`n=== 3/4 GitHub Project ==="
     & "$ScriptDir\setup-github-project.ps1"
     $stateFile = Join-Path (Split-Path (Split-Path $ScriptDir -Parent) -Parent) ".github\project-state.json"
-    if (Test-Path $stateFile) {
-        $state = Get-Content $stateFile | ConvertFrom-Json
-        if ($ProjectNumber -le 0) { $ProjectNumber = $state.projectNumber }
+    if (-not (Test-Path $stateFile)) {
+        throw "Project setup did not write state file: $stateFile"
     }
+    $state = Get-Content $stateFile -Raw | ConvertFrom-Json
+    if ($ProjectNumber -le 0) { $ProjectNumber = [int]$state.projectNumber }
 } else {
     Write-Host "`n=== 3/4 GitHub Project (skipped) ==="
 }
@@ -29,4 +30,8 @@ if (-not $SkipProject) {
 Write-Host "`n=== 4/4 Issues (epics + Sprint 1) ==="
 & "$ScriptDir\setup-issues.ps1" -ProjectNumber $ProjectNumber
 
-Write-Host "`nAll setup scripts finished. See docs/sprints/SPRINT0-CHECKLIST.md"
+if (-not $SkipProject -and $state.setupStatus -ne "complete") {
+    Write-Warning "Bootstrap commands completed, but the project dashboard is not verified as ready. See .github/project-state.json and docs/GITHUB-PROJECTS.md."
+} else {
+    Write-Host "`nBootstrap commands completed. Verify the remaining Sprint 0 checklist items."
+}
