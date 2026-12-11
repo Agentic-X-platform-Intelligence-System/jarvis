@@ -22,7 +22,7 @@ gh auth refresh -s read:project,project
 |--------|---------|
 | `setup-labels.ps1` | Create/update labels from `.github/labels.json` |
 | `setup-milestones.ps1` | Create milestones M1–M9 |
-| `setup-github-project.ps1` | Create org project + link repo |
+| `setup-github-project.ps1` | Find/create org project, link repo, create missing fields, and report manual setup still required |
 | `setup-issues.ps1` | Create epics E1–E9 + Sprint 1 stories |
 | `setup-all.ps1` | Run all of the above |
 
@@ -31,6 +31,12 @@ gh auth refresh -s read:project,project
 ```powershell
 cd D:\Upgrade\AXIS
 .\scripts\agile\setup-all.ps1
+```
+
+After completing the manual GitHub Project views, workflow rules, and field checks, record the operator acknowledgement:
+
+```powershell
+.\scripts\agile\setup-github-project.ps1 -AcknowledgeManualConfiguration
 ```
 
 If project creation fails on scopes:
@@ -44,7 +50,7 @@ gh auth refresh -s read:project,project
 
 ## Outputs
 
-- `.github/project-state.json` — project number and URL
+- `.github/project-state.json` — project details, automated field-check time, manual configuration status, open owner questions, and follow-up notes. `complete` records operator acknowledgement; views and workflows are not independently verified by the script.
 - `.github/issue-map.json` — epic/story issue numbers (after setup-issues)
 
 ## Manual fallback
