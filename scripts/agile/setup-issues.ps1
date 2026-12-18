@@ -91,8 +91,8 @@ $stories = @(
     @{ Title = "[Story] Multi-provider LLM interface"; File = "S1.1-llm-providers.md"; Labels = @("story","p1-high","stem","sprint-1") },
     @{ Title = "[Story] Hybrid LLM router"; File = "S1.2-hybrid-router.md"; Labels = @("story","p1-high","stem","sprint-1") },
     @{ Title = "[Story] Pydantic tool framework"; File = "S1.3-tool-framework.md"; Labels = @("story","p1-high","stem","sprint-1") },
-    @{ Title = "[Story] P1 tools — filesystem"; File = "S1.4-filesystem-tools.md"; Labels = @("story","p1-high","stem","sprint-1") },
-    @{ Title = "[Story] P1 tools — shell and web"; File = "S1.5-shell-web-tools.md"; Labels = @("story","p1-high","stem","sprint-1") }
+    @{ Title = "[Story] P1 tools - filesystem"; File = "S1.4-filesystem-tools.md"; Labels = @("story","p1-high","stem","sprint-1") },
+    @{ Title = "[Story] P1 tools - shell and web"; File = "S1.5-shell-web-tools.md"; Labels = @("story","p1-high","stem","sprint-1") }
 )
 
 foreach ($s in $stories) {
