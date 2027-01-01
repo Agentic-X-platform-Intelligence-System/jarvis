@@ -1,5 +1,7 @@
 # AXIS — Agentic X-platform Intelligence System
 
+For the local filmmaking workspace, see the [AXIS Studio MVP guide](docs/STUDIO-MVP.md).
+
 GitHub organization monorepo for agentic AI. **Jarvis** is the flagship orchestrator; all sub-projects share **stem**.
 
 ## Hierarchy

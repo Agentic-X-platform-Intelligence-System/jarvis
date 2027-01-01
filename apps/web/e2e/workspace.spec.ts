@@ -1,0 +1,30 @@
+import { expect, test } from '@playwright/test';
+
+test('local founder reviews a shot and simulates a provider workflow', async ({ page }) => {
+  await page.goto('/');
+  await page.getByLabel('Founder token').fill('e2e-founder');
+  await page.getByRole('button', { name: 'Connect workspace' }).click();
+  await page.getByRole('button', { name: 'Open demo pilot' }).click();
+  await expect(page.getByRole('heading', { name: 'The Last Observatory' })).toBeVisible();
+  await expect(page.locator('.react-flow__node')).toHaveCount(5);
+  await page.screenshot({ path: 'test-results/workspace.png', fullPage: true });
+  await page.getByRole('button', { name: 'Generate', exact: true }).click();
+  await page.getByLabel('Provider / model').selectOption('1');
+  await page.getByRole('button', { name: 'Simulate generation' }).click();
+  await expect(page.getByRole('status')).toContainText('Offline preview created');
+  await expect(page.getByAltText('Simulated preview')).toBeVisible();
+  await page.getByRole('button', { name: 'Details', exact: true }).click();
+  await page.getByLabel('Title', { exact: true }).fill('A quieter reveal');
+  await page.getByLabel('Reason for change').fill('Build suspense before the signal.');
+  await page.getByRole('button', { name: 'Submit proposal' }).click();
+  await page.getByRole('button', { name: /Approvals/ }).click();
+  await expect(page.getByText('Build suspense before the signal.')).toBeVisible();
+  await page.getByRole('button', { name: 'Approve', exact: true }).click();
+  await expect(page.getByRole('status')).toContainText('Proposal approved');
+  await page.getByRole('button', { name: 'Storyboard' }).click();
+  await expect(page.getByRole('heading', { name: 'A quieter reveal' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'The Last Observatory' })).toBeVisible();
+  await page.getByRole('button', { name: 'Activity' }).click();
+  await expect(page.getByText('proposal.approved')).toBeVisible();
+});

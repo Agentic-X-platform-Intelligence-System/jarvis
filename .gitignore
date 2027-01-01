@@ -21,6 +21,7 @@ ENV/
 
 # Local runtime data (DB, temp audio)
 data/
+.axis-studio/
 
 # IDE
 .idea/
