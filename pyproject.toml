@@ -25,6 +25,12 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+studio = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.30,<1",
+    "httpx>=0.27,<1",
+    "pytest>=8,<10",
+]
 coqui = [
     "TTS>=0.22.0",
     "torch",
@@ -39,7 +45,7 @@ jarvis-voice = "apps.voice.main:main"
 jarvis-cli = "apps.cli.main:app"
 
 [tool.hatch.build.targets.wheel]
-packages = ["stem", "aura", "apps"]
+packages = ["stem", "aura", "apps", "axis_studio"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
